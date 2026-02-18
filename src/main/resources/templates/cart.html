@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8" />
+    <title>Shopping Cart</title>
+
+    <!-- Bootstrap 4 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/CSS/cart.css}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+
+        <!-- LOGO + BRAND -->
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/shop}">
+            <img src="/PhotoImage/apnastore-logo.png" class="shop-logo" alt="Logo">
+            <span class="shop-name ml-2">Apnastore</span>
+        </a>
+
+        <!-- NAV ITEMS -->
+        <ul class="navbar-nav flex-row align-items-center m-0 nav-spacing">
+
+            
+
+            <li class="nav-item">
+                <a class="nav-link px-3" th:href="@{/shop}">
+                    <i class="bi bi-bag-fill"></i> Shop
+                </a>
+            </li>
+
+            <li class="nav-item position-relative">
+                <a class="nav-link px-3" th:href="@{/users/my-cart}">
+                    <i class="bi bi-cart4"></i> Cart
+                    <span th:if="${cartCount != null and cartCount > 0}"
+                          class="cart-badge"
+                          th:text="${cartCount}">
+                    </span>
+                </a>
+            </li>
+
+            <li class="nav-item" sec:authorize="!isAuthenticated()">
+                <a class="nav-link px-3" th:href="@{/login}">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+            </li>
+
+            <li class="nav-item" sec:authorize="isAuthenticated()">
+                <form th:action="@{/logout}" method="post" class="m-0">
+                    <button type="submit" class="btn btn-link nav-link px-3 p-0">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
+            </li>
+
+        </ul>
+    </div>
+</nav>
+
+<!-- ================= CART ================= -->
+<div class="container mt-4">
+
+    <h2 class="cart-title">Shopping Cart</h2>
+
+    <div th:if="${cartitems.isEmpty()}" class="alert alert-warning">
+        Your cart is empty.
+    </div>
+	
+	<table class="table table-bordered table-hover">
+        <thead class="table-light">
+            <tr>
+                <th style="width: 10%">ID</th>
+				<th>Image</th>
+                <th>Product ID</th>
+				<th>Product Name</th>
+				<th>User ID</th>
+				<th>Quantity</th>
+				<th>Product Price</th>
+				
+                <th style="width: 25%" class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${cartitems}">
+                <td th:text="${item.cartid}">1</td>
+				<td>
+					<img th:src="${item?.product?.imgName}" alt="Product Image" width="160" />
+				</td>
+				<td th:text="${item?.product?.product_id}">Electronics</td>
+                <td th:text="${item?.product?.name}">Item_Name</td>
+				<td th:text="${item?.user?.id}"></td>
+				<td th:text="${item?.quantity}"></td>
+				<td th:text="${item?.product?.price}">500</td>
+
+				
+				
+                <td class="text-center"> 
+                    <a th:href="@{/users/deletecarts/{id}(id=${item.cartid})}" 
+                       class="btn btn-outline-danger btn-sm"
+                       
+					   >
+                       Delete
+                    </a>
+                </td>
+            </tr>
+			<tr> 
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td></td>
+				<td>Total</td>
+				<td ><span th:text="${totalPrice}">0</span></td>
+				<td class ="text-center"><a th:href="@{/users/checkout}" 
+	               class="btn btn-outline-primary btn-sm ">
+				                   Checkout
+				                </a></td>
+			</tr>
+        </tbody>
+    </table>
+   
+				
+				
+				
+				
+				
+				
+				
+				
+				

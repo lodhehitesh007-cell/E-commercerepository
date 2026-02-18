@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2f3;
+        }
+        .container {
+            width: 380px;
+            margin: 80px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 6px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 14px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #34495e;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .success {
+            color: green;
+            text-align: center;
+        }
+        .error {
+            color: red;
+            text-align: center;
+        }
+        .link {
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>User Login</h2>
+
+    <!-- After registration -->
+    <p th:if="${param.registered}" class="success">
+        Registration successful! Please login.
+    </p>
+
+    <!-- Login error -->
+    <p th:if="${param.error}" class="error">
+        Invalid email or password!
+    </p>
+
+    <form th:action="@{/login}" th:object="${user}" method="post">
+
+        <label>Email</label>
+        <input type="email" th:field="${user.email}"  name="email" required />
+
+        <label>Password</label>
+        <input type="password" th:field="${user.password}"  name="password" required />
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="link">
+        <a th:href="@{/registerform}">New user? Register here</a>
+    </div>
+</div>
+
+</body>
+</html>
